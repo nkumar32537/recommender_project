@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recommendations</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Top Recommendations</h1>
+    {% if msg %}
+      <div class="warn">{{msg}}</div>
+    {% else %}
+      <table>
+        <thead><tr><th>#</th><th>Movie</th><th>Genres</th><th>Score</th></tr></thead>
+        <tbody>
+        {% for r in recs %}
+          <tr>
+            <td>{{loop.index}}</td>
+            <td>{{r.title}}</td>
+            <td>{{r.genres}}</td>
+            <td>{{"%.3f"|format(r.score)}}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+    <a href="/">← Back</a>
+  </div>
+</body>
+</html>
